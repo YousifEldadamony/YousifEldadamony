@@ -177,3 +177,24 @@ try {
 }
 setTheme(savedTheme);
 setLanguage(language);
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  root.dataset.motion = "on";
+  const revealElements = document.querySelectorAll(
+    ".values-section .section-heading, .value-card, .approach-heading, .approach-list li, .focus-card, .projects-section .section-heading, .project-card"
+  );
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+  revealElements.forEach((element) => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+  });
+}
